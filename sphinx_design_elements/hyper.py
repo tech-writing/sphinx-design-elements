@@ -170,9 +170,9 @@ class HyperRefRole(AnyXRefRole):
     def run(self) -> Tuple[List[nodes.Node], List[nodes.system_message]]:
         """Run the role."""
 
-        if self.title and "short-title" in self.ref_options:
+        if "short-title" in self.ref_options:
             del self.ref_options["short-title"]
-            self.title = self.title.split(" - ", 1)[0]
+            self.title = (self.title or self.target).split(" - ", 1)[0]
 
         if not self.ref_options:
             title = self.target

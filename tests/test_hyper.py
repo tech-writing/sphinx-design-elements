@@ -108,6 +108,20 @@ def test_hyper_shield_label(render):
 """.lstrip())
 
 
+@pytest.mark.parametrize(
+    "role, title",
+    [
+        ("{hyper-navigate}`#search-basics`", "#search-basics"),
+        ("{hyper}`#search-basics {type=shield,label=Navigate to,short-title=true}`", "#search-basics"),
+        ("{hyper-navigate}`Tutorial - Details <search-basics>`", "Tutorial"),
+    ],
+)
+def test_hyper_shield_short_title_for_anchor(render, role, title):
+    text = render(f"(search-basics)=\n# Search basics\n\n{role}")
+    assert 'refid="search-basics"' in text
+    assert f'alt="{title}"' in text
+
+
 def test_hyper_shield_open(render):
     content = """
 (foobar)=
